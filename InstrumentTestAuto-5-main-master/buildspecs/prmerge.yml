@@ -1,0 +1,67 @@
+version: 0.2
+
+env:
+  shell: bash
+  secrets-manager:
+    GH_TOKEN: arn:aws:secretsmanager:us-east-1:402307313821:secret:RocheGitHub-uSHojF:token
+
+phases:
+  install:
+    commands:
+      # Set up a temporary directory for installing gh CLI
+      - mkdir /tmp/bin
+      - export PATH="$PATH:/tmp/bin"
+      - cd /tmp
+      # Download and extract the gh CLI
+      - wget --quiet https://github.com/cli/cli/releases/download/v2.49.2/gh_2.49.2_linux_amd64.tar.gz
+      - tar zxf gh_2.49.2_linux_amd64.tar.gz
+      - mv gh_2.49.2_linux_amd64/bin/gh /tmp/bin/
+     
+  build:
+    commands:
+      # Initialize PR_APPROVED variable to check for approvals later
+      - PR_APPROVED=false
+      - echo "Checking for existing approvals and change requests in PR ${PR_NUMBER#PR-}..."
+
+      # Retrieve PR reviews data and save to a JSON file
+      - gh -R $GIT_REPO pr view ${PR_NUMBER#PR-} --json reviews --jq '.reviews' > pr_reviews.json
+
+      # Display contents of pr_reviews.json for troubleshooting
+      - echo "Contents of pr_reviews.json:"
+      - cat pr_reviews.json
+
+    # Parse JSON and group states by user
+      - |
+          changes_not_approved=$(cat pr_reviews.json | jq '[.[] | {user: .author.login, state: .state, submittedAt: .submittedAt}] | group_by(.user) | map(select(any(.state == "CHANGES_REQUESTED") and (max_by(.submittedAt) | select(.state == "CHANGES_REQUESTED"))))')
+          
+          # Check there are no requests for changes in the PR reviews that are not superseded by an approval from the same reviewer
+          if [ "$changes_not_approved" != "[]" ]; then
+              echo "There are requests for changes on the PR. Cannot approve or merge."
+              # Add a comment to the PR if changes are requested
+              gh -R $GIT_REPO pr comment ${PR_NUMBER#PR-} --body "This PR cannot be merged because there are requests for changes. Please address the feedback."
+              exit 1
+          fi
+
+      # Check if there is at least one approval in the PR reviews
+      - |
+          if jq -e '.[] | select(.state == "APPROVED")' pr_reviews.json > /dev/null; then
+              echo "There is at least one approval. Proceeding with approval and merge."
+              PR_APPROVED=true
+          else
+              echo "No approval found. The PR will not be merged."
+              # Add a comment to the PR if there are no approvals
+              gh -R $GIT_REPO pr comment ${PR_NUMBER#PR-} --body "This PR cannot be merged because it does not have any approvals. Please have at least one approval before merging."
+              exit 1
+          fi
+
+      # If the PR is approved, proceed with final approval and merging steps
+      - |
+          if [ "$PR_APPROVED" = true ]; then
+              echo "Approving and merging PR ${PR_NUMBER#PR-}..."
+              # Add a final comment to the PR to indicate the pipeline is complete
+              gh -R $GIT_REPO pr comment ${PR_NUMBER#PR-} --body "Instrument Software Development PR Pipeline Complete"
+              # Approve the PR officially using the GitHub CLI
+              gh -R $GIT_REPO pr review ${PR_NUMBER#PR-} -a
+              # Merge the PR with default options (delete branch and merge commit)
+              gh -R $GIT_REPO pr merge ${PR_NUMBER#PR-} -d -m
+          fi

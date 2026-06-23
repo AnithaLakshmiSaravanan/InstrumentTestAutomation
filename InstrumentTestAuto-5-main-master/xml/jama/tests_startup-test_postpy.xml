@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="77.720" timestamp="2026-06-22T13:53:44.396076" hostname="RDR-VM12227"><testcase classname="tests_startup.test_post.TestPOST" name="test_post_before_application" time="70.589"><error message="failed on setup with &quot;RuntimeError: External NOR flasher is a Linux/Raspberry Pi executable and cannot be run by Windows Python. Run this flash step on the rig/Raspberry Pi host, or provide a Windows-compatible norflash.exe.&quot;">cls = &lt;class 'tests_startup.test_post.TestPOST'&gt;, kwargs = {}
+
+    @classmethod
+    def setup_class(cls, **kwargs):
+&gt;       cls.startup_log = super(TestPOST, cls).setup_class()
+
+tests_startup\test_post.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+framework\test\test.py:168: in setup_class
+    powerup_serial = cls.power_on_uut()
+framework\test\test.py:1852: in power_on_uut
+    output = cls.power_on_flash()
+framework\test\test.py:257: in power_on_flash
+    BaseTestCase.flash_uut_external_nor()
+framework\test\test.py:1288: in flash_uut_external_nor
+    BaseTestCase.flash_process(hardware.flash_external_nor)
+framework\test\test.py:1272: in flash_process
+    flash_function()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+retries = 3
+
+    def flash_external_nor(retries=3):
+        """Flash image to external nor, using an additional process."""
+    
+        LOGGING.debug("flash_external_nor()")
+    
+        if sys.platform == "win32" and os.path.exists(FLASH_TOOL):
+            with open(FLASH_TOOL, "rb") as flash_tool:
+                if flash_tool.read(4) == b"\x7fELF":
+&gt;                   raise RuntimeError(
+                        "External NOR flasher is a Linux/Raspberry Pi executable and cannot be run by Windows Python. "
+                        "Run this flash step on the rig/Raspberry Pi host, or provide a Windows-compatible norflash.exe."
+                    )
+E                   RuntimeError: External NOR flasher is a Linux/Raspberry Pi executable and cannot be run by Windows Python. Run this flash step on the rig/Raspberry Pi host, or provide a Windows-compatible norflash.exe.
+
+framework\hardware\hardware.py:138: RuntimeError</error></testcase></testsuite></testsuites>

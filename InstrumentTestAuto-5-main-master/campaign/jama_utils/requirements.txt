@@ -1,0 +1,7 @@
+# Needed to run campaign runner/test manager from this repo
+six==1.17.0
+requests==2.28.2
+urllib3<1.27
+keyring==17.1.1
+python-certifi-win32==1.6.1
+py-jama-rest-client==1.17.1

@@ -1,0 +1,7 @@
+#!c:\users\saravaa6\downloads\instrumenttestauto-5-main-master\instrumenttestauto-5-main-master\.venv38\scripts\python.exe
+
+import warnings
+warnings.simplefilter('default', DeprecationWarning)
+
+from logilab.common.pytest import run
+run()

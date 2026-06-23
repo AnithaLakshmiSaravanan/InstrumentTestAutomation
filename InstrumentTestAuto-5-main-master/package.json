@@ -1,0 +1,23 @@
+{
+  "name": "InstrumentTestAuto",
+  "version": "1.0.0",
+  "description": "placeholder readme for CI",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Roche-Lumira/InstrumentTestAuto.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Roche-Lumira/InstrumentTestAuto/issues"
+  },
+  "homepage": "https://github.com/Roche-Lumira/InstrumentTestAuto#readme",
+  "dependencies": {
+    "cypress": "^9.7.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "baseUrl":"https://test-connect.lumiradx.com/",
+ "defaultCommandTimeout":12000,
+  "integrationFolder": "./system_tests_cypress",
+  "fixturesFolder": "./system_test_cypress_framework/fixtures",
+  "testFiles": "**.spec.js",
+  "pluginsFile":"./system_test_cypress_framework/plugins",
+  "supportFile":"./system_test_cypress_framework/support",
+  "screenshotsFolder": "./system_test_cypress_framework/screenshots",
+  "videosFolder":"./system_test_cypress_framework/videos",
+  "viewportHeight":1080,
+  "viewportWidth":1920,
+  "trashAssetsBeforeRuns":false
+}
+

@@ -1,0 +1,101 @@
+name: Calibration Workflow
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      RIG:
+        description: 'Runner label for the rig (e.g. self-hosted, rig1, rig2)'
+        type: string
+        required: true
+      FRAMEWORK_VERSION:
+        description: 'Branch/Tag to checkout'
+        required: true
+        default: 'v5/main'
+      RC_BUILD:
+        description: 'Release Candidate Build String, blank if no flashing needed'
+        type: string
+        default: ''
+      OHCT_CAL:
+        description: 'Calibrate OHCT Filter arm'
+        type: boolean
+        default: false
+      INR_CAL:
+        description: 'Perform INR Calibration'
+        type: boolean
+        default: false
+      DDIMER_CAL:
+        description: 'Perform DDimer Calibration'
+        type: boolean
+        default: false
+      COVID_CAL:
+        description: 'Perform Covid Calibration'
+        type: boolean
+        default: false
+      ULTRA_COVID:
+        description: 'Perform Ultra Covid Calibration (Requires HSS Strip)'
+        type: boolean
+        default: false
+
+jobs:
+  ohct:
+    if: ${{ github.event.inputs.OHCT_CAL == 'true' }}
+    permissions: {}
+    uses: ./.github/workflows/run_tests.yml
+    with:
+      rig_label: ${{ github.event.inputs.RIG }}
+      automation_git_tag: ${{ github.event.inputs.FRAMEWORK_VERSION }}
+      release_to_ensure: ${{ github.event.inputs.RC_BUILD }}
+      test_path: 'calibration/ohct_data_collector.py'
+      force_install: false
+    secrets: inherit
+
+  inr:
+    if: ${{ github.event.inputs.INR_CAL == 'true' }}
+    permissions: {}
+    uses: ./.github/workflows/run_tests.yml
+    with:
+      rig_label: ${{ github.event.inputs.RIG }}
+      automation_git_tag: ${{ github.event.inputs.FRAMEWORK_VERSION }}
+      release_to_ensure: ${{ github.event.inputs.RC_BUILD }}
+      test_path: 'calibration/calibrate_inr_leds.py'
+      force_install: false
+    secrets: inherit
+
+  ddimer:
+    if: ${{ github.event.inputs.DDIMER_CAL == 'true' }}
+    permissions: {}
+    uses: ./.github/workflows/run_tests.yml
+    with:
+      rig_label: ${{ github.event.inputs.RIG }}
+      automation_git_tag: ${{ github.event.inputs.FRAMEWORK_VERSION }}
+      release_to_ensure: ${{ github.event.inputs.RC_BUILD }}
+      test_path: 'calibration/calibrate_ddimer_strip_leds2.py'
+      force_install: false
+    secrets: inherit
+
+  covid:
+    if: ${{ github.event.inputs.COVID_CAL == 'true' }}
+    permissions: {}
+    uses: ./.github/workflows/run_tests.yml
+    with:
+      rig_label: ${{ github.event.inputs.RIG }}
+      automation_git_tag: ${{ github.event.inputs.FRAMEWORK_VERSION }}
+      release_to_ensure: ${{ github.event.inputs.RC_BUILD }}
+      test_path: 'calibration/calibrate_covid_strip_leds2.py'
+      force_install: false
+    secrets: inherit
+
+  ultra_covid:
+    if: ${{ github.event.inputs.ULTRA_COVID == 'true' }}
+    permissions: {}
+    uses: ./.github/workflows/run_tests.yml
+    with:
+      rig_label: ${{ github.event.inputs.RIG }}
+      automation_git_tag: ${{ github.event.inputs.FRAMEWORK_VERSION }}
+      release_to_ensure: ${{ github.event.inputs.RC_BUILD }}
+      test_path: 'calibration/calibrate_covid_ultra_strip_leds.py'
+      force_install: false
+    secrets: inherit

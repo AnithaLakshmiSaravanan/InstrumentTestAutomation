@@ -1,0 +1,174 @@
+name: Run Test (Flash if Necessary)
+
+permissions:
+  contents: read
+  checks: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      CI_RIG:
+        description: 'The rig label to run the test on.'
+        required: true
+        default: ''
+      TEST_BRANCH:
+        description: 'Branch for the test'
+        required: true
+        default: 'v5/main'
+      TEST_PATH:
+        description: 'Path to the test'
+        required: false
+        default: ''
+      RELEASE_TO_ENSURE:
+        description: 'Github release tag, or AWS location to get the software from'
+        required: false
+        default: ''
+      FORCE_INSTALL:
+        description: 'Force installation'
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      rig_label:
+        description: 'The rig label to run the test on.'
+        required: true
+        type: string
+      automation_git_tag:
+        description: 'Branch or tag to checkout.'
+        required: true
+        type: string
+      test_path:
+        description: 'Path to the test or test files.'
+        required: false
+        type: string
+        default: ''
+      release_to_ensure:
+        description: 'Release tag or AWS location for firmware/software.'
+        required: false
+        type: string
+        default: ''
+      force_install:
+        description: 'Force installation.'
+        required: false
+        type: boolean
+        default: false
+      allow_listed_errors:
+        description: 'Comma-separated allowed errors.'
+        required: false
+        type: string
+        default: ''
+      allow_listed_warnings:
+        description: 'Comma-separated allowed warnings.'
+        required: false
+        type: string
+        default: ''
+      test_folder:
+        description: 'Test folder (for matrix use).'
+        required: false
+        type: string
+        default: ''
+    secrets:
+      GITHUB_API_TOKEN:
+        required: false
+      RELEASE_CONTENT_READ_ONLY:
+        required: false
+      AWS_RIG_KEY_ID:
+        required: false
+      AWS_RIG_SECRET_KEY:
+        required: false
+      ARTIFACTORY_USER:
+        required: false
+      ARTIFACTORY_ACCESS_TOKEN:
+        required: false
+
+jobs:
+  run-test:
+    runs-on: ${{ inputs.rig_label || github.event.inputs.CI_RIG }}
+    env:
+      PYTHON_BINARY: "python3"
+      PYTHON_REQUIREMENTS: "requirements.txt"
+      GITHUB_OWNER: "Roche-Lumira"
+      GITHUB_REPO: "instrument-firmware"
+      PYTHONPATH: ${{ github.workspace }}
+      WORKSPACE: ${{ github.workspace }}
+      RESULTS: "${{ github.workspace }}/results.xml"
+      TEST_PATH: ${{ inputs.test_path || github.event.inputs.TEST_PATH }}
+      TEST_FOLDER: ${{ inputs.test_folder || '' }}
+      RELEASE_TO_ENSURE: ${{ inputs.release_to_ensure || github.event.inputs.RELEASE_TO_ENSURE }}
+      FORCE_INSTALL: ${{ inputs.force_install || github.event.inputs.FORCE_INSTALL }}
+      # Following used by tests_basic/test_errors_on_startup.py to see what startup errors are acceptable
+      ALLOW_LISTED_ERRORS: ${{ inputs.allow_listed_errors || '' }}
+      ALLOW_LISTED_WARNINGS: ${{ inputs.allow_listed_warnings || '' }}
+      # Use custom GITHUB_API_TOKEN if provided, otherwise use the default GitHub Actions token
+      GITHUB_API_TOKEN: ${{ secrets.GITHUB_API_TOKEN || secrets.RELEASE_CONTENT_READ_ONLY || secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          repository: Roche-Lumira/InstrumentTestAuto
+          token: ${{ secrets.RELEASE_CONTENT_READ_ONLY || github.token }}
+          ref: ${{ inputs.automation_git_tag || github.event.inputs.TEST_BRANCH }}
+      - name: Configure pip to use Roche Artifactory
+        run: |
+          mkdir -p $HOME/.pip
+          echo "[global]" > $HOME/.pip/pip.conf
+          echo "index-url = https://${{ secrets.ARTIFACTORY_USER }}:${{ secrets.ARTIFACTORY_ACCESS_TOKEN }}@eu.repository.roche.com/artifactory/api/pypi/common-cache-pypi/simple" >> $HOME/.pip/pip.conf
+      - name: Set up Python venv and install dependencies
+        run: |
+          if [ ! -d "$HOME/.venv" ]; then
+            ${{ env.PYTHON_BINARY }} -m venv $HOME/.venv
+          fi
+          source $HOME/.venv/bin/activate
+          python -m pip install --upgrade pip setuptools
+          python -m pip install --prefer-binary -r ${{ env.PYTHON_REQUIREMENTS }}
+      - name: Run Flash and Test Script
+        run: |
+          source $HOME/.venv/bin/activate
+          python ci_scripts/flash_if_needed_and_run_test.py 2>&1 | tee test.log
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_RIG_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_RIG_SECRET_KEY }}
+      - name: Check for Results and Fail if Missing
+        if: always()
+        run: |
+          if [ ! -f "results.xml" ]; then
+            echo "::error::results.xml was not generated! Marking build as failed."
+            exit 1
+          fi
+      - name: Generate Job Summary
+        if: always()
+        run: |
+          echo "### Test Results 🚀" >> $GITHUB_STEP_SUMMARY
+          if [ -f "results.xml" ]; then
+            TESTS=$(grep -oP 'tests="\K[^"]+' results.xml | head -1 || echo "0")
+            FAILURES=$(grep -oP 'failures="\K[^"]+' results.xml | head -1 || echo "0")
+            ERRORS=$(grep -oP 'errors="\K[^"]+' results.xml | head -1 || echo "0")
+            PASSED=$((TESTS - FAILURES - ERRORS))
+            echo "| Status | Count |" >> $GITHUB_STEP_SUMMARY
+            echo "| :--- | :--- |" >> $GITHUB_STEP_SUMMARY
+            echo "| ✅ Passed | $PASSED |" >> $GITHUB_STEP_SUMMARY
+            echo "| ❌ Failed | $FAILURES |" >> $GITHUB_STEP_SUMMARY
+            echo "| ⚠️ Errors | $ERRORS |" >> $GITHUB_STEP_SUMMARY
+          fi
+      - name: Publish Test Report
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: results.xml
+          check_name: "JUnit Results: ${{ github.job }}"
+          fail_on_failure: true
+          require_tests: true
+      - name: Sanitize artifact name
+        id: sanitize
+        run: |
+          ARTIFACT_NAME="test-results-and-logs-${{ inputs.test_folder || inputs.test_path || github.job }}"
+          ARTIFACT_NAME="${ARTIFACT_NAME//\//_}"
+          echo "ARTIFACT_NAME=$ARTIFACT_NAME" >> $GITHUB_ENV
+      - name: Upload Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: |
+            results.xml
+            *.log

@@ -1,0 +1,214 @@
+{
+  "Parent": {
+    "fieldId": 76,
+    "name": "Parent",
+    "values": [
+      {
+        "id": 9451508,
+        "name": "Test Run for EOL Test - Heater Calibration Design Inspection at Jun 12 2026",
+        "type": "TrackerItemReference"
+      }
+    ],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Status": {
+    "fieldId": 7,
+    "name": "Status",
+    "values": [
+      {
+        "id": 4,
+        "name": "Finished",
+        "type": "ChoiceOptionReference"
+      }
+    ],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Test Set": {
+    "fieldId": 17,
+    "name": "Test Set",
+    "values": [],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "MRT Release": {
+    "fieldId": 1003,
+    "name": "MRT Release",
+    "values": [
+      {
+        "id": 9427170,
+        "name": "Release 1",
+        "type": "TrackerItemReference",
+        "angularIcon": "category",
+        "iconColor": "#00a85d",
+        "propagateSuspects": false,
+        "trackerKey": "MRT-REL",
+        "trackerTypeId": 16,
+        "uri": "/item/9427170",
+        "referenceData": {
+          "suspectPropagation": "DO_NOT_PROPAGATE"
+        }
+      }
+    ],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Associated Test Scope": {
+    "fieldId": 1002,
+    "name": "Associated Test Scope",
+    "values": [
+      {
+        "id": 9427292,
+        "name": "Manual Test Cases - Release1.2.1 - Release 1",
+        "type": "TrackerItemReference",
+        "angularIcon": "category",
+        "iconColor": "#008248",
+        "propagateSuspects": false,
+        "trackerKey": "TEST-SCOPE",
+        "trackerTypeId": 16,
+        "uri": "/item/9427292",
+        "referenceData": {
+          "suspectPropagation": "DO_NOT_PROPAGATE"
+        }
+      }
+    ],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Test2 (delete when possible)": {
+    "fieldId": 10004,
+    "name": "Test2 (delete when possible)",
+    "sharedFieldNames": [],
+    "type": "WikiTextFieldValue"
+  },
+  "Priority": {
+    "fieldId": 2,
+    "name": "Priority",
+    "values": [],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Config Version": {
+    "fieldId": 1000,
+    "name": "Config Version",
+    "values": [
+      {
+        "id": 9427171,
+        "name": "Release1.2.1",
+        "type": "TrackerItemReference",
+        "angularIcon": "category",
+        "iconColor": "#27c27c",
+        "propagateSuspects": false,
+        "trackerKey": "CFG-VRSN",
+        "trackerTypeId": 16,
+        "uri": "/item/9427171",
+        "referenceData": {
+          "suspectPropagation": "DO_NOT_PROPAGATE"
+        }
+      }
+    ],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Test Configuration": {
+    "fieldId": 16,
+    "name": "Test Configuration",
+    "values": [],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Assigned to": {
+    "fieldId": 5,
+    "name": "Assigned to",
+    "values": [
+      {
+        "id": 4089,
+        "name": "saravaa6",
+        "type": "UserReference",
+        "email": "anitha_lakshmi.saravanan@external.roche.com"
+      }
+    ],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Running Time": {
+    "fieldId": 11,
+    "name": "Running Time",
+    "value": 10000,
+    "sharedFieldNames": [],
+    "type": "DurationFieldValue"
+  },
+  "Rationale": {
+    "fieldId": 10003,
+    "name": "Rationale",
+    "sharedFieldNames": [],
+    "type": "TextFieldValue"
+  },
+  "Reported as": {
+    "fieldId": 14,
+    "name": "Reported as",
+    "values": [],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Story Points": {
+    "fieldId": 19,
+    "name": "Story Points",
+    "sharedFieldNames": [],
+    "type": "IntegerFieldValue"
+  },
+  "Attachments": {
+    "fieldId": 88,
+    "name": "Attachments",
+    "values": [],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Children": {
+    "fieldId": 79,
+    "name": "Children",
+    "values": [],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Relevant MRT Releases": {
+    "fieldId": 1004,
+    "name": "Relevant MRT Releases",
+    "values": [],
+    "sharedFieldNames": [],
+    "type": "ChoiceFieldValue"
+  },
+  "Instrument SW Build:": {
+    "fieldId": 10005,
+    "name": "Instrument SW Build:",
+    "sharedFieldNames": [],
+    "type": "WikiTextFieldValue"
+  },
+  "Meter SN": {
+    "fieldId": 10006,
+    "name": "Meter SN",
+    "sharedFieldNames": [],
+    "type": "WikiTextFieldValue"
+  },
+  "Instrument HW version": {
+    "fieldId": 10007,
+    "name": "Instrument HW version",
+    "sharedFieldNames": [],
+    "type": "WikiTextFieldValue"
+  },
+  "Actual Text": {
+    "fieldId": 10008,
+    "name": "Actual Text",
+    "value": "Execution completed successfully. [Test Run Link|https://example.com/test-run/9251755]",
+    "sharedFieldNames": [],
+    "type": "WikiTextFieldValue"
+  },
+  "Instrument HW": {
+    "fieldId": 10009,
+    "name": "Instrument HW",
+    "value": "1.26.0.c6768f4.RC9",
+    "sharedFieldNames": [],
+    "type": "TextFieldValue"
+  }
+}

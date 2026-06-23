@@ -1,0 +1,64 @@
+name: Instrument CI Tests
+
+permissions:
+      id-token: write
+      contents: read
+      checks: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      automation_git_tag:
+        description: 'Automation Git Tag'
+        default: 'v5/main'
+        required: true
+        type: string
+      release_to_ensure:
+        description: 'S3 path or git release for the firmware build'
+        default: ''
+        type: string
+      rigs_to_use:
+        description: 'Label of the self-hosted runners (Rigs) to use'
+        default: 'v5-rig'
+        type: string
+  workflow_call:
+    inputs:
+      automation_git_tag:
+        description: 'Automation Git Tag'
+        required: true
+        type: string
+        default: 'v5/main'
+      release_to_ensure:
+        description: 'S3 path or git release for the firmware build, e.g. 2.1.0.bc83d80.RC2 or https://artifact-store.tools.lumiradx.com/Roche-Lumira/instrument-firmware/Release-Artifacts/1.30.0.bb27d18.RC10/'
+        required: false
+        type: string
+        default: ''
+      rigs_to_use:
+        description: 'Label of the self-hosted runners (Rigs) to use'
+        required: false
+        type: string
+        default: 'v5-rig'
+
+env:
+  PYTHON_BINARY: python3
+
+jobs:
+  run_test:
+    name: ${{ matrix.test.name }}
+    uses: ./.github/workflows/run_tests.yml
+    with:
+      rig_label: ${{ inputs.rigs_to_use || github.event.inputs.rigs_to_use }}
+      automation_git_tag: ${{ inputs.automation_git_tag || github.event.inputs.automation_git_tag }}
+      test_path: ${{ matrix.test.files }}
+      test_folder: ${{ matrix.test.folder }}
+      release_to_ensure: ${{ inputs.release_to_ensure || github.event.inputs.release_to_ensure }}
+      allow_listed_errors: "GUI update failure,In usbRegisterClasses line,ERROR_FILE_DELETE_FAIL,I2C2 ERROR Address A2,BAD FITLINXX FW VERSION"
+      allow_listed_warnings: "Background Scanning disabled,RX event during transmission,Touchscreen resolution check failed,Expected fitlinxx FW,Unexpected NFC FW version,SYSTEM POWERING OFF NOW"
+    strategy:
+      fail-fast: false
+      matrix:
+        test:
+          - { name: 'Passwords Tests', folder: 'tests_password', files: 'test_autologin_audit.py test_change_pwd.py test_critical_lcf.py' }
+          - { name: 'Basic Tests', folder: 'tests_basic', files: '' }
+          - { name: 'Units of Measure Tests', folder: 'tests_units_of_measurement', files: 'test_uom_compatible_installation.py test_uom_incompatible_load_during_test.py' }
+    secrets: inherit

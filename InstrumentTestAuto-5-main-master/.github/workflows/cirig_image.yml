@@ -1,0 +1,76 @@
+name: Build Raspberry Pi Custom Image
+# Builds a disk image for a 64-bit Raspberry Pi CI rig
+# on a github ARM64 Native runner.
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+jobs:
+  build-disk-image:
+    # Target GitHub's native ARM64 Ubuntu runner or local rig
+    runs-on: 'ubuntu-24.04-arm'
+    env:
+      RPIIMAGEGEN_REPO: "https://github.com/raspberrypi/rpi-image-gen.git"
+      IMAGE_SPEC_PATH: "${{ github.workspace }}/rpi-image-gen_data/ci_rig"
+      IMAGE_NAME: "roche-cirig"
+    steps:
+      - name: Checkout Automation Test Repository
+        uses: actions/checkout@v6
+        with:
+          ref: ""
+
+      - name: Checkout rpi-image-gen
+        uses: actions/checkout@v6
+        with:
+          repository: raspberrypi/rpi-image-gen
+          ref: master
+          path: rpi-image-gen
+
+      - name: Install build dependencies
+        run: |
+          cd rpi-image-gen
+          sudo ./install_deps.sh
+
+      - name: Validate CI rig password
+        env:
+          USER_PASS: ${{ secrets.CI_RIG_PASSWORD }}
+        run: |
+          if [ -z "$USER_PASS" ]; then
+            echo "CI_RIG_PASSWORD is not set"
+            exit 1
+          fi
+
+      - name: Build RPI disk image
+        env:
+          USER_PASS: ${{ secrets.CI_RIG_PASSWORD }}
+        run: |
+          BASE_DIR=${{ env.IMAGE_SPEC_PATH }}
+          echo Here:
+          ls -l
+          echo Base Dir:
+          ls -l $BASE_DIR
+          sudo ./rpi-image-gen/rpi-image-gen build \
+            -S $BASE_DIR \
+            -c $BASE_DIR/config/ci-rig.yaml \
+            -- IGconf_device_user1pass="$USER_PASS"
+
+      - name: Upload image json
+        uses: actions/upload-artifact@v7
+        with:
+          name: raspberry-pi-image-json
+          path: work/image-roche-cirig/image.json
+          retention-days: 7
+
+      - name: Upload filesystem image
+        uses: actions/upload-artifact@v7
+        with:
+          name: raspberry-pi-disk-image
+          path: work/image-roche-cirig/*.img
+          retention-days: 7
+
+      - name: Upload sparse image
+        uses: actions/upload-artifact@v7
+        with:
+          name: raspberry-pi-sparse-image
+          path: work/image-roche-cirig/*.img.sparse
+          retention-days: 7

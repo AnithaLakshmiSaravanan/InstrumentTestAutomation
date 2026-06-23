@@ -1,0 +1,7 @@
+'''
+Created on 2 Jan 2018
+
+@author: lm
+'''
+cancel_button_alert023 = (18, 512), (215, 28.7)
+confirm_button_alert023 = (248, 512), (215, 28.7)

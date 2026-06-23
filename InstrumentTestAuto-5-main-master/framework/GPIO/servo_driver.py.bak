@@ -1,0 +1,104 @@
+'''
+Created on 11 Jun 2018
+
+@author: jgf
+
+Original Author: Tony DiCola
+License: Public Domain
+
+adapted from:
+
+https://github.com/adafruit/Adafruit_Python_PCA9685/blob/master/examples/simpletest.py
+'''
+from __future__ import absolute_import
+import os
+from framework.decorators.gpio_decorators import ci_main_board_present
+from framework.GPIO.gpio_constants import CI_MAIN_BOARD_PRESENT
+from framework.GPIO.common import GpioSingleton
+
+try:
+    from Adafruit_PCA9685 import PCA9685
+except Exception:
+    PCA9685 = None
+
+from framework.logger.logger import get_logger
+from framework.config.system import CONFIG
+from framework.GPIO.gpio_constants import OHCT_CALIBRATION_OFFSET, OHCT_SAFETY_RANGE, OHCT_POSITIONS
+
+FILE_LOCATION = os.path.join(CONFIG.log_location, __name__ + '.log')
+LOGGING = get_logger(
+    __name__,
+    file_location=FILE_LOCATION)
+
+class ServoDriver(GpioSingleton):
+    """
+        Class to control the Adafruit Servo Driver on the CI Main Board.
+
+        
+        *****************************************************************************
+
+        IMPORTANT!!!!
+        ALL ACTIVE methods should have the decorater @ci_main_board_present attached.
+
+        *****************************************************************************
+    """
+    def __init__(self):
+        if super(ServoDriver, self).__init__():
+            if self.ci_board_present:
+                self.pwm = PCA9685()
+                # Set frequency to 60hz, good for servos.
+                self.pwm.set_pwm_freq(60)
+    
+    @ci_main_board_present
+    def set_filter_to_absolute_position(self, pos):
+        self.pwm.set_pwm(1, 0, pos)
+    
+    @ci_main_board_present
+    def set_OHCT_to_index(self, index):
+        '''Servo Driver Interface for OHCT Measurement aperture filter
+    
+        The filter has four positions (index starts at 1)
+    
+            # This is retracted or no filter
+    
+            # 4% 
+    
+            # 27%
+    
+            # Dark 
+    
+    
+        '''
+    
+        try:
+            position = int(index)
+        except ValueError:
+            msg = 'INVALID INDEX "{!s}" FOR OHCT FILTER REQUESTED'.format(
+                position)
+            LOGGING.warn(msg)
+            position = False
+    
+        if position:
+    
+            position = OHCT_CALIBRATION_OFFSET + OHCT_POSITIONS[position - 1]
+    
+            if position in OHCT_SAFETY_RANGE:
+                self.pwm.set_pwm(1, 0, position)
+            else:
+                msg = 'INVALID POSITION "{!s}" FOR OHCT FILTER REQUESTED'.format(
+                    position)
+                LOGGING.warn(msg)
+    
+    
+    @ci_main_board_present
+    def all_off(self):
+        self.pwm.set_all_pwm(0, 0)
+        self.set_OHCT_position(1)
+
+
+'''
+    This is a wrapper function to limit the changes required to the testing
+    @todo: remove the wrapper function and update the tests appropriately
+'''
+def set_OHCT_position(position):
+    ServoDriver().set_OHCT_to_index(position)

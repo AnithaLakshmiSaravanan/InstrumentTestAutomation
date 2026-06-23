@@ -1,0 +1,1657 @@
+============================= test session starts =============================
+platform win32 -- Python 3.8.10, pytest-6.2.5, py-1.11.0, pluggy-1.5.0 -- C:\Users\saravaa6\Downloads\InstrumentTestAuto-5-main-master\InstrumentTestAuto-5-main-master\.venv38\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\saravaa6\Downloads\InstrumentTestAuto-5-main-master\InstrumentTestAuto-5-main-master
+collecting ... No per UUT config found in C:\Users\saravaa6\uut_config.ini, trying to copy from AWS
+Downloading s3://ldx-artifact-store/Roche-Lumira/instrument-firmware/Rig-Calibration/RDR-VM12227/uut_config.ini to C:\Users\saravaa6\uut_config.ini
+Error: Unable to locate credentials
+Dir s3://ldx-artifact-store/Roche-Lumira/instrument-firmware/Rig-Calibration/RDR-VM12227/uut_config.ini contents: ['.cache', '.codex', '.copilot', '.dotnet', '.eclipse', '.InstallAnywhere', '.local', '.m2', '.matplotlib', '.mks', '.ms-ad', '.nuget', '.p2', '.sbx-denybin', '.templateengine', '.vscode', '.vscode-shared', '3D Objects', 'AppData', 'Application Data', 'Citrix WEM Agent Logoff.log', 'Contacts', 'Cookies', 'Desktop', 'Documents', 'Downloads', 'eclipse-workspace', 'Favorites', 'IntegrityClient.rc', 'IntegrityClient.rcRBAMOUSER_saravaa6Cookie', 'IntegrityClientSecrets.rc', 'Links', 'Local Settings', 'Music', 'My Documents', 'NetHood', 'NTUSER.DAT', 'ntuser.dat.LOG1', 'ntuser.dat.LOG2', 'NTUSER.DAT{53b39e88-18c4-11ea-a811-000d3aa4692b}.TM.blf', 'NTUSER.DAT{53b39e88-18c4-11ea-a811-000d3aa4692b}.TMContainer00000000000000000001.regtrans-ms', 'NTUSER.DAT{53b39e88-18c4-11ea-a811-000d3aa4692b}.TMContainer00000000000000000002.regtrans-ms', 'ntuser.ini', 'OneDrive', 'Pictures', 'Postman', 'PrintHood', 'Recent', 'Saved Games', 'Searches', 'SendTo', 'SIDist', 'source', 'Start Menu', 'Templates', 'Videos']
+Raspberry Pi imports not found, assume we are running on a PC
+Initialising H595 Shifter...
+GPIO Setup...
+SETING UP Pi GPIO INTERFACE
+Closing the door...
+No per UUT config found in C:\Users\saravaa6\uut_config.ini, trying to copy from AWS
+Downloading s3://ldx-artifact-store/Roche-Lumira/instrument-firmware/Rig-Calibration/RDR-VM12227/uut_config.ini to C:\Users\saravaa6\uut_config.ini
+Error: Unable to locate credentials
+Dir s3://ldx-artifact-store/Roche-Lumira/instrument-firmware/Rig-Calibration/RDR-VM12227/uut_config.ini contents: ['.cache', '.codex', '.copilot', '.dotnet', '.eclipse', '.InstallAnywhere', '.local', '.m2', '.matplotlib', '.mks', '.ms-ad', '.nuget', '.p2', '.sbx-denybin', '.templateengine', '.vscode', '.vscode-shared', '3D Objects', 'AppData', 'Application Data', 'Citrix WEM Agent Logoff.log', 'Contacts', 'Cookies', 'Desktop', 'Documents', 'Downloads', 'eclipse-workspace', 'Favorites', 'IntegrityClient.rc', 'IntegrityClient.rcRBAMOUSER_saravaa6Cookie', 'IntegrityClientSecrets.rc', 'Links', 'Local Settings', 'Music', 'My Documents', 'NetHood', 'NTUSER.DAT', 'ntuser.dat.LOG1', 'ntuser.dat.LOG2', 'NTUSER.DAT{53b39e88-18c4-11ea-a811-000d3aa4692b}.TM.blf', 'NTUSER.DAT{53b39e88-18c4-11ea-a811-000d3aa4692b}.TMContainer00000000000000000001.regtrans-ms', 'NTUSER.DAT{53b39e88-18c4-11ea-a811-000d3aa4692b}.TMContainer00000000000000000002.regtrans-ms', 'ntuser.ini', 'OneDrive', 'Pictures', 'Postman', 'PrintHood', 'Recent', 'Saved Games', 'Searches', 'SendTo', 'SIDist', 'source', 'Start Menu', 'Templates', 'Videos']
+collected 1 item
+
+tests_startup/test_post.py::TestPOST::test_post_before_application start_serial called
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:51,397 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:51,397 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+framework.test.test : setup_class() ------------------------
+initialising nfc tag...
+*** NFC module - Assigning Com port
+NFC target port = /dev/ldx_nfc
+idtronic M890 desfire wrapper v1.1.0    M.Green 2019-08-30
+-----------------------------------------
+Test. - open com port
+2026-06-22 13:53:51,590 - framework.nfc.nfc_device - ERROR - !! Error NFC Port Open Failed !!!
+2026-06-22 13:53:51,590 - framework.nfc.nfc_device - ERROR - !!Error NFC serial port open failed. 
+
+NFC aborting during stage: NFC module - Assigning Com port
+nfc_tag check blank, skipping nfc check.
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:51,594 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:51,594 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+PCA9685 init failed: [Errno 2] No such file or directory: '/proc/cpuinfo'
+SKIP OHCT: hardware not available
+Power on UUT
+Closing Door
+Power on
+Wait_for 20s called with string: Hardware Init Complete clear_timestamps True
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:52,746 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:52,795 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:52,994 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:53,094 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:53,306 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:53,409 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:53,613 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:53,694 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:53,873 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:53,974 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:54,143 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:54,260 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:54,460 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:54,550 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:54,661 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:54,761 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:54,961 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:55,050 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:55,262 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:55,328 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:55,455 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:55,526 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:55,694 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:55,776 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:55,934 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:56,013 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:56,175 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:56,253 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:56,392 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:56,486 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:56,662 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:56,663 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:56,800 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:56,875 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:57,076 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:57,165 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:57,310 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:57,376 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:57,548 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:57,612 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:57,820 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:57,907 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:57,991 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:57,991 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:58,132 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:58,224 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:58,414 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:58,493 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:58,681 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:58,759 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:58,914 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:58,992 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:59,131 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:59,150 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:59,362 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:59,493 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:53:59,760 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:53:59,827 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:00,091 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:00,192 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:00,394 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:00,509 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:00,608 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:00,712 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:00,909 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:01,029 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:01,183 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:01,275 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:01,552 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:01,552 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:01,679 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:01,742 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:01,924 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:02,009 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:02,290 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:02,404 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:02,549 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:02,624 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:02,776 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:02,844 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:02,927 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:02,994 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:03,176 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:03,263 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:03,442 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:03,509 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:03,676 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:03,776 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:03,994 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:04,061 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:04,224 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:04,309 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:04,394 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:04,441 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:04,628 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:04,709 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:04,943 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:05,018 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:05,175 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:05,261 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:05,478 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:05,555 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:05,745 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:05,827 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:05,977 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:06,062 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:06,278 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:06,278 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:06,509 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:06,611 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:07,042 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:07,135 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:07,309 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:07,393 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:07,571 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:07,642 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:07,828 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:07,890 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:08,071 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:08,159 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:08,373 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:08,476 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:08,649 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:08,726 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:08,913 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:08,995 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:09,176 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:09,261 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:09,497 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:09,564 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:09,758 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:09,827 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:09,961 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:10,035 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:10,176 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:10,261 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:10,476 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:10,561 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:10,794 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:10,863 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:11,078 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:11,143 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:11,339 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:11,461 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:11,709 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:11,809 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:12,010 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:12,088 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:12,294 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:12,392 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:12,577 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+ct.timed_out waiting for:= "Hardware Init Complete"
+2026-06-22 13:54:12,639 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+2026-06-22 13:54:12,639 - framework.test.test - ERROR - *** wait_for_serial_output returning False
+power_on_uut:: output = False
+Instrument (probably) already on, restarting
+Wait_for 11s called with string: ff, PAYLOAD: clear_timestamps True
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:12,739 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:12,824 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:13,001 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:13,030 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:13,194 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:13,240 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:13,431 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:13,510 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:13,676 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:13,761 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:13,976 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:14,049 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:14,270 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:14,343 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:14,522 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:14,595 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:14,809 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:14,909 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:15,004 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:15,036 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:15,227 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:15,328 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:15,494 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:15,561 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:15,758 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:15,809 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:15,994 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:16,081 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:16,173 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:16,242 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:16,427 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:16,513 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:16,647 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:16,728 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:16,877 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:16,942 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:17,093 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:17,154 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:17,343 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:17,378 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:17,545 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:17,607 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:17,708 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:17,794 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:17,927 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:18,014 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:18,180 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:18,228 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:18,346 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:18,409 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:18,588 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:18,661 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:18,828 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:18,861 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:19,010 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:19,072 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:19,228 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:19,282 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:19,479 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:19,550 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:19,743 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:19,761 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:19,896 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:19,896 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:20,065 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:20,128 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:20,297 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:20,359 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:20,442 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:20,476 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:20,644 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:20,698 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:20,844 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:20,844 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:20,999 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:21,075 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:21,170 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:21,227 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:21,405 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:21,505 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:21,583 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:21,664 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:21,812 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:21,876 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:22,013 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:22,075 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:22,227 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:22,276 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:22,459 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:22,533 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:22,694 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:22,743 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:22,904 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:22,976 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:23,142 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:23,238 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:23,340 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:23,409 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:23,553 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:23,628 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+ct.timed_out waiting for:= "ff, PAYLOAD:"
+2026-06-22 13:54:23,647 - framework.test.test - ERROR - *** wait_for_serial_output returning False
+ *** waiting for 1.0 seconds
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:23,746 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:23,776 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:23,946 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:23,976 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:24,071 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:24,161 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:24,361 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:24,410 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:24,495 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:24,535 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:24,628 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:24,643 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+ *** waited for 1.0 seconds
+Power on UUT
+Closing Door
+Power on
+Wait_for 20s called with string: Hardware Init Complete clear_timestamps True
+*******checking errors:= -1: STOP AND RESET
+
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:25,711 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:25,795 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:25,943 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:26,009 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:26,176 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:26,276 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:26,443 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:26,509 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:26,645 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:26,725 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:26,909 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:26,977 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:27,092 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:27,143 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:27,328 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:27,413 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:27,546 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:27,609 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:27,725 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:27,828 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:27,977 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:28,056 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:28,210 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:28,278 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:28,478 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:28,550 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:28,713 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:28,763 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:28,911 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:28,994 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:29,128 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:29,209 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:29,347 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:29,409 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:29,580 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:29,642 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:29,795 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:29,890 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:30,016 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:30,062 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:30,228 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:30,328 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:30,515 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:30,577 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:30,767 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:30,843 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:31,011 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:31,093 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:31,269 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:31,395 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:31,518 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:31,581 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:31,770 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:31,871 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:32,034 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:32,109 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:32,328 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:32,409 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:32,581 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:32,643 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:32,795 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:32,858 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:33,031 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:33,109 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:33,275 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:33,346 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:33,495 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:33,592 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:33,761 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:33,843 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:33,943 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:34,013 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:34,177 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:34,261 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:34,410 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:34,476 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:34,616 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:34,677 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:34,828 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:34,895 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:35,078 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:35,143 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:35,261 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:35,328 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:35,476 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:35,563 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:35,691 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:35,777 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:35,961 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:36,018 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:36,159 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:36,252 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:36,443 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:36,528 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:36,676 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:36,761 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:36,961 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:37,049 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:37,233 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:37,312 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:37,467 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:37,509 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:37,690 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:37,754 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:37,944 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:38,036 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:38,205 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:38,305 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:38,476 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:38,558 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:38,736 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:38,828 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:39,010 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:39,061 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:39,222 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:39,295 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:39,608 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:39,661 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:39,725 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:39,810 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:39,979 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:40,047 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:40,240 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:40,336 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:40,469 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:40,553 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:40,737 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:40,809 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:40,991 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:41,060 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:41,213 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:41,237 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:41,361 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:41,428 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:41,594 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:41,661 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:41,895 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:41,979 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:42,080 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:42,146 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:42,312 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:42,312 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:42,609 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:42,609 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:42,688 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:42,717 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:42,923 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:42,995 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:43,192 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:43,208 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:43,395 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:43,476 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:43,613 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:43,687 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:43,776 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:43,910 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:44,098 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:44,098 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:44,295 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:44,358 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:44,596 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:44,646 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:44,828 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:44,909 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:45,077 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:45,146 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:45,295 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:45,377 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:45,578 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:45,646 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+ct.timed_out waiting for:= "Hardware Init Complete"
+2026-06-22 13:54:45,676 - framework.test.test - ERROR - *** wait_for_serial_output returning False
+Instrument is not starting, attempt reflashing
+Wait_for 11s called with string: ff, PAYLOAD: clear_timestamps True
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:45,763 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:45,861 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:46,010 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:46,078 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:46,195 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:46,246 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:46,376 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:46,461 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:46,593 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:46,676 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:46,828 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:46,906 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:47,056 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:47,143 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:47,295 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:47,356 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:47,495 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:47,572 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:47,728 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:47,810 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:47,973 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:48,047 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:48,228 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:48,294 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:48,410 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:48,494 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:48,629 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:48,695 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:48,828 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:48,910 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:49,034 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:49,096 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:49,262 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:49,328 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:49,508 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:49,595 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:49,761 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:49,828 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:50,011 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:50,081 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:50,280 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:50,328 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:50,495 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:50,562 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:50,679 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:50,743 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:50,895 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:50,995 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:51,141 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:51,232 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:51,410 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:51,462 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:51,628 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:51,710 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:51,779 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:51,860 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:51,959 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:51,974 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:52,083 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:52,167 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:52,295 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:52,379 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:52,510 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:52,541 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:52,694 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:52,762 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:52,895 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:52,944 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:53,093 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:53,162 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:53,228 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:53,243 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:53,395 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:53,443 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:53,594 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:53,663 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:53,795 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:53,861 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:54,057 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:54,112 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:54,258 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:54,344 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:54,462 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:54,513 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:54,611 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:54,611 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:54,785 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:54,855 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:55,054 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:55,133 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:55,311 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:55,424 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:55,575 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:55,682 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:55,849 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:56,009 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:56,100 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:56,162 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+threads can only be started once
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:56,407 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:56,495 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:56,662 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:56,662 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+ct.timed_out waiting for:= "ff, PAYLOAD:"
+2026-06-22 13:54:56,731 - framework.test.test - ERROR - *** wait_for_serial_output returning False
+power_on_flash running
+_get_serial didn't find an existing thread:
+Serial Instantiated
+Serial Running
+2026-06-22 13:54:56,735 - framework.comms.serial_comms_process - ERROR - openSerialPort: could not open port '/dev/ldx_meter': FileNotFoundError(2, 'The system cannot find the path specified.', None, 3)
+2026-06-22 13:54:56,736 - framework.comms.serial_comms_process - ERROR - UUT Connection error
+Power on UUT
+Power on
+ERROR
+
+=================================== ERRORS ====================================
+___________ ERROR at setup of TestPOST.test_post_before_application ___________
+
+cls = <class 'tests_startup.test_post.TestPOST'>, kwargs = {}
+
+    @classmethod
+    def setup_class(cls, **kwargs):
+>       cls.startup_log = super(TestPOST, cls).setup_class()
+
+tests_startup\test_post.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+framework\test\test.py:168: in setup_class
+    powerup_serial = cls.power_on_uut()
+framework\test\test.py:1852: in power_on_uut
+    output = cls.power_on_flash()
+framework\test\test.py:257: in power_on_flash
+    BaseTestCase.flash_uut_external_nor()
+framework\test\test.py:1288: in flash_uut_external_nor
+    BaseTestCase.flash_process(hardware.flash_external_nor)
+framework\test\test.py:1272: in flash_process
+    flash_function()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+retries = 3
+
+    def flash_external_nor(retries=3):
+        """Flash image to external nor, using an additional process."""
+    
+        LOGGING.debug("flash_external_nor()")
+    
+        if sys.platform == "win32" and os.path.exists(FLASH_TOOL):
+            with open(FLASH_TOOL, "rb") as flash_tool:
+                if flash_tool.read(4) == b"\x7fELF":
+>                   raise RuntimeError(
+                        "External NOR flasher is a Linux/Raspberry Pi executable and cannot be run by Windows Python. "
+                        "Run this flash step on the rig/Raspberry Pi host, or provide a Windows-compatible norflash.exe."
+                    )
+E                   RuntimeError: External NOR flasher is a Linux/Raspberry Pi executable and cannot be run by Windows Python. Run this flash step on the rig/Raspberry Pi host, or provide a Windows-compatible norflash.exe.
+
+framework\hardware\hardware.py:138: RuntimeError
+============================== warnings summary ===============================
+.venv38\lib\site-packages\wrapt\importer.py:200
+  C:\Users\saravaa6\Downloads\InstrumentTestAuto-5-main-master\InstrumentTestAuto-5-main-master\.venv38\lib\site-packages\wrapt\importer.py:200: DeprecationWarning: Deprecated since Python 3.4. Use importlib.util.find_spec() instead.
+    loader = importlib.find_loader(fullname, path)
+
+tests_startup/test_post.py::TestPOST::test_post_before_application
+  C:\Users\saravaa6\Downloads\InstrumentTestAuto-5-main-master\InstrumentTestAuto-5-main-master\.venv38\lib\site-packages\_pytest\threadexception.py:75: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-276
+  
+  Traceback (most recent call last):
+    File "C:\Users\saravaa6\AppData\Local\Programs\Python\Python38\lib\threading.py", line 932, in _bootstrap_inner
+      self.run()
+    File "C:\Users\saravaa6\Downloads\InstrumentTestAuto-5-main-master\InstrumentTestAuto-5-main-master\framework\comms\serial_comms_process.py", line 77, in run
+      raise helpers.FreyaConnectError('Serial Port is not present')
+  framework.helpers.helpers.FreyaConnectError: Serial Port is not present
+  
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+- generated xml file: C:\Users\saravaa6\Downloads\InstrumentTestAuto-5-main-master\InstrumentTestAuto-5-main-master\xml\jama\tests_startup-test_postpy.xml -
+=========================== short test summary info ===========================
+ERROR tests_startup/test_post.py::TestPOST::test_post_before_application - Ru...
+=================== 2 warnings, 1 error in 77.72s (0:01:17) ===================

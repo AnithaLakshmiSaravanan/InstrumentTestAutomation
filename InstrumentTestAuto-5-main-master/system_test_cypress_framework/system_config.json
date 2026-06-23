@@ -1,0 +1,102 @@
+{
+  "_description": {
+    "title": "System Configuration File",
+    "fileoverview": "Master configuration for Cypress test automation framework",
+    "version": "1.0",
+    "security": "Contains sensitive credentials - handle securely",
+    "configuration_structure": {
+      "test_runners": {
+        "local_cypress_testrunner": {
+          "description": "Local test runner configuration with address and port",
+          "properties": {
+            "address": "Local machine IP address",
+            "port": "Local server port number"
+          }
+        },
+        "cypress_testrunner": {
+          "description": "Remote test runner configuration with server/client addresses",
+          "properties": {
+            "server_address": "Remote server IP address",
+            "client_address": "Client machine IP address",
+            "port": "Remote server port number"
+          }
+        }
+      },
+      "applications": {
+        "connect": {
+          "description": "Main application configuration",
+          "properties": {
+            "factory_manager_url": "Base URL for factory manager application",
+            "connect_manager_url": "Base URL for connect manager application",
+            "connect_manager": {
+              "description": "Organization configurations",
+              "properties": {
+                "access_code": "Organization access code",
+                "username": "Root username for organization",
+                "password": "Organization-specific password"
+              }
+            },
+            "factory_manager": {
+              "description": "Factory manager configurations",
+              "properties": {
+                "access_code": "Factory manager access code",
+                "serial_numbers": "Device-specific configurations",
+                "fm_username": "Device-specific usernames",
+                "fm_password": "Common factory manager password",
+                "region": "Default region setting"
+              }
+            }
+          }
+        }
+      }
+    },
+
+"usage":"This configuration is used by initialization scripts to generate specific config files for different test scenarios"
+},
+
+"local_cypress_testrunner": {
+    "address": "192.168.1.109",
+    "port": "3000"
+  },
+  "cypress_testrunner": {
+    "server_address": "0.0.0.0",
+    "client_address": "10.65.62.247",
+    "port": "3000"
+  },
+  "connect": {
+    "factory_manager_url": "https://test-connect.lumiradx.com/factory",
+    "connect_manager_url": "https://test-connect.lumiradx.com/",
+    "connect_manager": {
+      "Automation_org_1": {
+        "access_code": "DDD89",
+        "username": "root.DDD89",
+        "password": "Abc12345."
+      },
+      "Automation_org_2": {
+        "access_code": "FCCE8",
+        "username": "root.FCCE8",
+        "password": "Abc12345."
+      },
+      "Automation_org_3": {
+        "access_code": "D6E14",
+        "username": "root.D6E14",
+        "password": "Abc12345."
+      }
+    },
+    "factory_manager": {
+      "access_code": "LDXFACTORY",
+      "30874-22-37-67078": {
+        "fm_username": "automationuserldx+ddd89@gmail.com"
+      },
+      "30874-21-20-37828": {
+        "fm_username": "automationuserldx+fcce8@gmail.com"
+      },
+      "30874-21-12-29889": {
+        "fm_username": "automationuserldx+d6e14@gmail.com"
+      },
+      "fm_password": "Well1024!",
+      "region": "United Kingdom"
+    }
+  }
+
+}

@@ -1,0 +1,54 @@
+version: 0.2
+
+env:
+  shell: bash
+  secrets-manager:
+    GH_TOKEN: arn:aws:secretsmanager:us-east-1:402307313821:secret:GitHub-AAiMU1:token
+
+phases:
+  install:
+    commands:
+      # Set up a temporary directory for installing gh CLI
+      - mkdir /tmp/bin
+      - export PATH="$PATH:/tmp/bin"
+      - cd /tmp
+      # Download and extract the gh CLI
+      - wget --quiet https://github.com/cli/cli/releases/download/v2.49.2/gh_2.49.2_linux_amd64.tar.gz
+      - tar zxf gh_2.49.2_linux_amd64.tar.gz
+      - mv gh_2.49.2_linux_amd64/bin/gh /tmp/bin/
+
+  build:
+    commands:
+    - echo "Starting the release process"
+    - echo "S3 Location :" $AWS_FULL_PATH
+    - echo "Release TAG :" $GIT_TAG
+    # Get the current date in the format 07FEB2025
+    - CURRENT_DATE=$(date +%d%b%Y | tr '[:lower:]' '[:upper:]')
+    - echo "Current Date :" $CURRENT_DATE
+    - mkdir -p /tmp/artifacts
+    # Download all artifacts from the specified S3 bucket location
+    - aws s3 cp $AWS_FULL_PATH /tmp/artifacts --recursive --quiet
+    - cd /tmp/artifacts
+    # Create location for final artifacts
+    - mkdir -p /tmp/upload
+    # Zip together all Screenshots-*.zip files (excluding gui.zip and repo.zip)
+    - zip /tmp/upload/Screenshots-All_${GIT_TAG}_${CURRENT_DATE}.zip Screenshots/Screenshots-*.zip -x Screenshots/gui.zip Screenshots/repo.zip
+    # Rename freyaStdPtTst.exe to GUI_Simulator.exe and move it to the upload folder
+    - cp Screenshots/freyaStdPtTst.exe /tmp/upload/GUI_Simulator_${GIT_TAG}_${CURRENT_DATE}.exe
+    # Copy all PDF files from errorDoc to the upload folder with $GIT_TAG and current date in the file names
+    - for file in errorDoc/*.pdf; do cp "$file" "/tmp/upload/$(basename "$file" .pdf)_${GIT_TAG}_${CURRENT_DATE}.pdf"; done
+    # Zip the Tests folder and add it to the upload folder as test_logs.zip
+    - zip -r /tmp/upload/test_logs_${GIT_TAG}_${CURRENT_DATE}.zip Tests
+    # Copy .hex and .map files from all subfolders in Firmware to the upload folder with $GIT_TAG, folder name, and current date in the file names
+    - for file in Firmware/*/*.hex; do cp "$file" "/tmp/upload/$(basename "$file" .hex)_$(basename $(dirname "$file"))_${GIT_TAG}_${CURRENT_DATE}.hex"; done
+    - for file in Firmware/*/*.map; do cp "$file" "/tmp/upload/$(basename "$file" .map)_$(basename $(dirname "$file"))_${GIT_TAG}_${CURRENT_DATE}.map"; done
+    # Echo the contents of the upload folder
+    - echo "Contents of the upload folder:"
+    - ls -l /tmp/upload
+    # Post the zipped artifacts to the GitHub release
+    - gh -R github.com/tmfi/freya release upload $GIT_TAG /tmp/upload/*
+    # Retrieve the current release notes and append the Jenkins job URL
+    - |
+      current_notes=$(gh -R github.com/tmfi/freya release view $GIT_TAG --json body -q .body)
+      new_notes="${current_notes}   Jenkins job URL: ${BUILD_URL}"
+      gh -R github.com/tmfi/freya release edit $GIT_TAG --notes "$new_notes"

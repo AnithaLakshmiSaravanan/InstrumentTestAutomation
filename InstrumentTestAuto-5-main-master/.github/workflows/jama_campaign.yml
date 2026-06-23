@@ -1,0 +1,139 @@
+name: Jama Campaign
+
+on:
+  workflow_dispatch:
+    inputs:
+      FULL_RIGS:
+        description: 'Full CI rig label(s)'
+        required: false
+        default: '4-channel'
+      USB_RIGS:
+        description: 'USB rig label(s)'
+        required: false
+        default: 'usb'
+      ULTRA_RIGS:
+        description: 'Ultra rig label(s)'
+        required: false
+        default: 'hss'
+      DEBUG_RIGS:
+        description: 'Debug rig label(s)'
+        required: false
+        default: ''
+      TEST_BRANCH:
+        description: 'Branch for the test'
+        required: true
+        default: 'v5/main'
+      JAMA_PROJECT_NAME:
+        description: 'Jama project name'
+        required: true
+        default: 'V5P2'
+      JAMA_TEST_PLAN:
+        description: 'Jama test plan'
+        required: true
+      JAMA_TEST_CYCLE:
+        description: 'Jama test cycle'
+        required: true
+      SKIP_PASSING_TESTS:
+        description: 'Do not rerun passing tests'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+  checks: write
+  id-token: write
+
+jobs:
+  get-test-list:
+    name: Get Jama Test Campaign tests
+    runs-on: ubuntu-latest
+    env:
+      CAMPATH: campaign/jama_utils
+    outputs:
+      test_matrix: ${{ steps.get-matrix.outputs.test_matrix }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.TEST_BRANCH }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install dependencies
+        run: |
+          python -m pip install -r ${{ env.CAMPATH }}/requirements.txt
+      - name: Get Jama test list and set matrix output
+        id: get-matrix
+        env:
+          GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JAMA_USERNAME: ${{ secrets.JAMA_SCRIPT_USER_CLIENT_ID }}
+          JAMA_PASSWORD: ${{ secrets.JAMA_SCRIPT_USER_CLIENT_SECRET }}
+          JAMA_PROJECT_NAME: ${{ github.event.inputs.JAMA_PROJECT_NAME }}
+          JAMA_TEST_PLAN: ${{ github.event.inputs.JAMA_TEST_PLAN }}
+          JAMA_TEST_CYCLE: ${{ github.event.inputs.JAMA_TEST_CYCLE }}
+          FULL_RIGS: ${{ github.event.inputs.FULL_RIGS }}
+          USB_RIGS: ${{ github.event.inputs.USB_RIGS }}
+          ULTRA_RIGS: ${{ github.event.inputs.ULTRA_RIGS }}
+          DEBUG_RIGS: ${{ github.event.inputs.DEBUG_RIGS }}
+        run: |
+          SKIP_PASSED=""
+          if [ "${{ github.event.inputs.SKIP_PASSING_TESTS }}" = "true" ]; then
+            SKIP_PASSED="--skip-passed"
+          fi
+          python ${{ env.CAMPATH }}/jama_campari.py --matrix-github $SKIP_PASSED >> $GITHUB_OUTPUT
+
+  run-campaign-tests:
+    name: Run Jama Campaign Tests
+    needs: get-test-list
+    runs-on: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.get-test-list.outputs.test_matrix) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.TEST_BRANCH }}
+      - name: Configure pip to use Roche Artifactory
+        run: |
+          mkdir -p $HOME/.pip
+          echo "[global]" > $HOME/.pip/pip.conf
+          echo "index-url = https://${{ secrets.ARTIFACTORY_USER }}:${{ secrets.ARTIFACTORY_ACCESS_TOKEN }}@eu.repository.roche.com/artifactory/api/pypi/common-cache-pypi/simple" >> $HOME/.pip/pip.conf
+      - name: Set up Python venv and dependencies
+        run: |
+          if [ ! -d "$HOME/.venv" ]; then
+            python3 -m venv $HOME/.venv
+          fi
+          source $HOME/.venv/bin/activate
+          python -m pip install --upgrade pip setuptools
+          python -m pip install --prefer-binary -r requirements.txt
+      - name: Run Jama test
+        env:
+          GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JAMA_USERNAME: ${{ secrets.JAMA_SCRIPT_USER_CLIENT_ID }}
+          JAMA_PASSWORD: ${{ secrets.JAMA_SCRIPT_USER_CLIENT_SECRET }}
+          JAMA_PROJECT_NAME: ${{ github.event.inputs.JAMA_PROJECT_NAME }}
+          JAMA_TEST_PLAN: ${{ github.event.inputs.JAMA_TEST_PLAN }}
+          JAMA_TEST_CYCLE: ${{ github.event.inputs.JAMA_TEST_CYCLE }}
+          FULL_RIGS: ${{ github.event.inputs.FULL_RIGS }}
+          USB_RIGS: ${{ github.event.inputs.USB_RIGS }}
+          ULTRA_RIGS: ${{ github.event.inputs.ULTRA_RIGS }}
+          DEBUG_RIGS: ${{ github.event.inputs.DEBUG_RIGS }}
+        run: |
+          source $HOME/.venv/bin/activate
+          SKIP_PASSED=""
+          if [ "${{ github.event.inputs.SKIP_PASSING_TESTS }}" = "true" ]; then
+            SKIP_PASSED="--skip-passed"
+          fi
+          python campaign/jama_utils/jama_campari.py $SKIP_PASSED -r ${{ matrix.tr_api_id }}
+      - name: Upload logs and results
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.tc_project_id }}
+          path: |
+            *.log
+            *.xml
+            *.json

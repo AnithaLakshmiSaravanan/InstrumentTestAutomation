@@ -1,0 +1,149 @@
+name: Commission Raspberry Pi CI Rig
+# Take a disk image for a 64-bit Raspberry Pi CI rig
+# * Take hostname of CI Rig as an input parameter
+# * check if SD card present other than one used for root partition
+# * write disk image artifact from cirig_image workflow to an SD card
+# * Change hostname on SD card in /etc/hostname and /etc/hosts
+# * actions-runner.tar.gz already exists in /home/github-runner on SD card as part of disk image
+# * Using chroot to SD card commission SD card as a github runner
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+    inputs:
+      hostname:
+        description: 'Hostname for the new CI Rig'
+        required: true
+        type: string
+      sd_card_device:
+        description: 'SD Card Device Path (e.g., /dev/sdb or /dev/mmcblk1)'
+        required: true
+        default: '/dev/sdb'
+      runner_token:
+        description: 'GitHub Runner Registration Token'
+        required: true
+        type: string
+
+jobs:
+  commission:
+    runs-on: self-hosted # Running directly on your master Raspberry Pi provisioning rig
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y coreutils wget util-linux parted
+
+      - name: Download disk image artifact
+        # Replace this with your actual image retrieval step (e.g., actions/download-artifact)
+        run: |
+          echo "Locating the base cirig_image..."
+          # Mock step: Assumes base_image.img is present or downloaded here
+          # wget -O base_image.img <url_to_your_artifact>
+
+      - name: Verify SD Card presence and safety check
+        run: |
+          TARGET_DEV="${{ github.event.inputs.sd_card_device }}"
+          
+          # 1. Check if device exists
+          if [ ! -b "$TARGET_DEV" ]; then
+            echo "Error: Device $TARGET_DEV does not exist."
+            exit 1
+          fi
+
+          # 2. Safety Check: Prevent overwriting the host's active root partition
+          ROOT_DEV=$(findmnt -n -o SOURCE /)
+          if [[ "$TARGET_DEV" == "$ROOT_DEV"* ]]; then
+            echo "CRITICAL ERROR: Target device $TARGET_DEV appears to be part of the active host system!"
+            exit 1
+          fi
+          
+          echo "Target SD card verified safe for writing: $TARGET_DEV"
+
+      - name: Write disk image to SD card
+        run: |
+          TARGET_DEV="${{ github.event.inputs.sd_card_device }}"
+          IMAGE_PATH="base_image.img"
+          
+          echo "Flashing image to $TARGET_DEV... This may take a few minutes."
+          # Force unmount any auto-mounted partitions before flashing
+          sudo umount ${TARGET_DEV}* || true
+          
+          # Flash image natively
+          sudo dd if=$IMAGE_PATH of=$TARGET_DEV bs=4M status=progress conv=fsync
+          
+          # Re-read partition table
+          sudo partprobe $TARGET_DEV
+
+      - name: Mount SD Card Partitions
+        run: |
+          TARGET_DEV="${{ github.event.inputs.sd_card_device }}"
+          
+          # Handle mmcblk/NVMe naming styles vs standard sdX styles
+          if [[ "$TARGET_DEV" == *"mmcblk"* || "$TARGET_DEV" == *"nvme"* ]]; then
+            BOOT_PART="${TARGET_DEV}p1"
+            ROOT_PART="${TARGET_DEV}p2"
+          else
+            BOOT_PART="${TARGET_DEV}1"
+            ROOT_PART="${TARGET_DEV}2"
+          fi
+
+          mkdir -p mnt/root mnt/boot
+          sudo mount $ROOT_PART mnt/root
+          sudo mount $BOOT_PART mnt/root/boot || sudo mount $BOOT_PART mnt/boot
+
+      - name: Customize Hostname and Network Configuration
+        run: |
+          NEW_HOSTNAME="${{ github.event.inputs.hostname }}"
+          
+          echo "Updating hostname to: $NEW_HOSTNAME"
+          # Update /etc/hostname on target
+          echo "$NEW_HOSTNAME" | sudo tee mnt/root/etc/hostname
+          
+          # Update /etc/hosts on target
+          sudo sed -i "s/127.0.1.1.*/127.0.1.1\t$NEW_HOSTNAME/g" mnt/root/etc/hosts
+
+      - name: Configure GitHub Runner via Native Chroot
+        run: |
+          # Bind system directories for internet access and process management inside the chroot
+          sudo mount --bind /dev mnt/root/dev
+          sudo mount --bind /proc mnt/root/proc
+          sudo mount --bind /sys mnt/root/sys
+          sudo mount --bind /etc/resolv.conf mnt/root/etc/resolv.conf
+
+          RUNNER_TOKEN="${{ github.event.inputs.runner_token }}"
+          REPO_URL="https://github.com/Roche-Lumira/InstrumentTestAuto"
+
+          echo "Entering native chroot..."
+          sudo chroot mnt/root /bin/bash << EOF
+          cd /home/github-runner
+          
+          # Extract if it hasn't been extracted in the base image already
+          if [ -f "actions-runner.tar.gz" ] && [ ! -f "config.sh" ]; then
+            tar xzf actions-runner.tar.gz
+          fi
+
+          # Ensure the correct runner user owns the files
+          chown -R github-runner:github-runner .
+
+          # Configure the runner as the non-root 'github-runner' user (config.sh blocks root usage)
+          su - github-runner -c "./config.sh --url $REPO_URL --token $RUNNER_TOKEN --name ${{ github.event.inputs.hostname }} --unattended --replace"
+          
+          # Install and enable the systemd daemon service
+          ./svc.sh install github-runner
+          systemctl enable actions.runner.Roche-Lumira-InstrumentTestAuto.*.service || true
+          EOF
+
+      - name: Clean up and Unmount
+        if: always()
+        run: |
+          echo "Cleaning up mount binds securely..."
+          sudo umount -l mnt/root/dev || true
+          sudo umount -l mnt/root/proc || true
+          sudo umount -l mnt/root/sys || true
+          sudo umount -l mnt/root/etc/resolv.conf || true
+          sudo umount -R mnt/root || true
+          sudo umount -R mnt/boot || true
+          echo "Flash complete! The SD card is fully provisioned and ready for a new Pi."

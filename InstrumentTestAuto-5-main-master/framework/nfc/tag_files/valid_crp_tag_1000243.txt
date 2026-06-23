@@ -1,0 +1,32 @@
+# NFC tag, file programming template.
+#-------------------------------------
+# PICC App number and encryption keys are Freya specific and hard coded into the .exe application.
+# Guidance on format for this template file:
+# All text following a hash character are treated as comments and ignored.
+# blank / whitespace lines are also ignored.
+# each file listed below is programmed under the corresponding file id within the PICC(nfc) card application
+#
+# line format is:
+# file id, communication mode, access mode, file path
+#
+# File id (integer, decimal integer format):
+#   The file number to assign within the PICC App on the nfc tag.
+# Communication mode (byte, 0x00 format):
+#   1 byte to set up the level of security in the communication between the reader and the tag.
+#   0x00 = plain communication. (default)
+#   0x01 = plain communication secured by DES/3DES MACing
+#   0x03 = Fully DES/3DES enciphered communication.
+# Access mode (int16 0x0000 format):
+#   2 byte word containing 1 nibble for read, write, readwrite, CAR (change access rights).
+#   nibble values as follows = 0x0 -> 0xD use key 0 to 13. 0xE = free access, 0xF no access.
+# File path (string)
+#   Relative Path to the file containing the tag data to be stored on the tag. (Relative to this template file)
+#   File format is raw binary i.e. no encoding or conversion.
+#   Each byte from the file will be read into an array and injected into the tag.
+#   There is a file limit size of 8192 bytes.
+#   Sub-directories are ok, both the following are valid
+#   tag_binaries/v1-3_1000243_file0.bin
+#   v1-3_1000243_file0.bin
+
+0, 0x00, 0xEFFF, tag_binaries/crp_binaries/assay_processing_lcfs/Master_CRP_1000243_file0.bin
+1, 0x00, 0x0FFF, tag_binaries/crp_binaries/assay_processing_lcfs/Master_CRP_1000243_file1.bin

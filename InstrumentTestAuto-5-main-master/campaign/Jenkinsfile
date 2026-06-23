@@ -1,0 +1,86 @@
+library identifier: 'commonlib@dev',
+    retriever: modernSCM([
+      $class: 'GitSCMSource',
+      credentialsId: 'Lumira-Jenkins',
+      remote: 'https://github.com/Roche-Lumira/InstrumentTestAuto'
+    ])
+pipeline {
+    agent any
+    environment {
+        CAMPATH = "campaign/jama_utils"
+        GITHUB_OWNER = "Roche-Lumira"
+        GITHUB_REPO = "instrument-firmware"
+    }
+    parameters {
+        string(name: 'FULL_RIGS', defaultValue: 'full_ci_rig')
+        string(name: 'USB_RIGS', defaultValue: 'maxim-dev-e2-s044')
+        string(name: 'ULTRA_RIGS', defaultValue: 'maxim-ci-e2-s031-hss maxim-ci-e2-s033-hss')
+        string(name: 'DEBUG_RIGS', defaultValue: '')
+        string(name: 'TEST_BRANCH', defaultValue: 'v5/main')
+        string(name: 'JAMA_PROJECT_NAME', defaultValue: 'V5P2')
+        string(name: 'JAMA_TEST_PLAN', defaultValue: '')
+        string(name: 'JAMA_TEST_CYCLE', defaultValue: '')
+        string(name: 'ADDITIONAL_OPTIONS', defaultValue: '', description: 'Additional Jama Test Manager options, e.g. --skip-passed')
+    }
+
+    stages {
+        stage('Run Tests') {
+            parallel {
+                stage('Get Jama Test Campaign tests') {
+                    agent { label '_runner:linux' }
+                    steps {
+                        script {
+                            withCredentials([usernamePassword(credentialsId: 'JamaApiCredsProduction', usernameVariable: 'JAMA_USERNAME', passwordVariable: 'JAMA_PASSWORD'),
+                            ]) {
+                                sh "python3 -m pip install -r ${env.CAMPATH}/requirements.txt"
+                                sh "python3 ${env.CAMPATH}/jama_campari.py -l ${params.ADDITIONAL_OPTIONS}"
+
+                                def test_list = readJSON file: 'test_list.json'
+                                // Create a map to hold the jobs that will run in parallel
+                                def parallelJobs = [:]
+
+                                // Loop through the job list and define parallel jobs
+                                test_list.each { job ->
+                                    def jobName = job.tc_project_id
+                                    def tr_api_id = job.tr_api_id
+                                    def labelExpression = job.label
+
+                                    // Define a closure for each job to be executed in parallel on a specific agent
+                                    parallelJobs["${jobName}"] = {
+                                        node(labelExpression) {
+                                            stage("Executing ${jobName} on ${env.NODE_NAME}") {
+                                                script {
+                                                    checkout([$class: 'GitSCM',
+                                                                branches: [[name: "${params.TEST_BRANCH}"]],
+                                                                extensions: [
+                                                                    [$class: 'WipeWorkspace']
+                                                                ],
+                                                                userRemoteConfigs: [[credentialsId: 'Lumira-Jenkins', url: 'https://github.com/Roche-Lumira/InstrumentTestAuto.git']]
+                                                    ])
+                                                    withCredentials([string(credentialsId: 'GitHub_Freya_Content_Read_Only', variable: 'GITHUB_API_TOKEN')]) {
+                                                        sh "python3 -m pip install -r ${env.CAMPATH}/requirements.txt"
+                                                        sh "python3 ${env.CAMPATH}/jama_campari.py ${params.ADDITIONAL_OPTIONS} -r ${tr_api_id}"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                // Run all the jobs in parallel
+                                parallel parallelJobs
+                            }
+                        }
+                    }
+                    post {
+                        failure {
+                            script {
+                                error "Testing failed, exiting now..."
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

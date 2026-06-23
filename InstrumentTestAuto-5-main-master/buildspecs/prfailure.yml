@@ -1,0 +1,23 @@
+version: 0.2
+
+env:
+  shell: bash
+  secrets-manager:
+    GH_TOKEN: arn:aws:secretsmanager:us-east-1:402307313821:secret:RocheGitHub-uSHojF:token
+
+phases:
+  install:
+    commands:
+      - mkdir /tmp/bin
+      - export PATH="$PATH:/tmp/bin"
+      - cd /tmp
+      - wget --quiet https://github.com/cli/cli/releases/download/v2.49.2/gh_2.49.2_linux_amd64.tar.gz
+      - tar zxf gh_2.49.2_linux_amd64.tar.gz
+      - mv gh_2.49.2_linux_amd64/bin/gh /tmp/bin/
+
+  build:
+    commands:
+      - |
+        if [ -n "$GIT_REPO" ]; then
+          gh -R $GIT_REPO pr comment ${PR_NUMBER#PR-} --body "PR Pipeline Failed: ${MESSAGE} - [Jenkins Job]($JENKINS_BUILD_URL) - [Artifacts]($ARTIFACT_URL)"
+        fi
